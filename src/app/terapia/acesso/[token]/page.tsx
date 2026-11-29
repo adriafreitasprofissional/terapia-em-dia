@@ -473,7 +473,7 @@ async function sair() {
     "terapia_em_dia_access_token"
   );
 
-  router.replace("/terapia");
+  router.replace(brand ? "/p/"+brand.slug : "/terapia");
 }
   const [dados, setDados] =
     useState<PortalData | null>(null);

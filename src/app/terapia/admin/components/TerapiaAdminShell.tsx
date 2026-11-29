@@ -153,7 +153,7 @@ export default function TerapiaAdminShell({
   }
 
   async function sair() {
-    try {await endTherapySession();router.replace("/terapia");}
+    try {await endTherapySession();router.replace(brand ? "/p/"+brand.slug : "/terapia");}
     catch {setSessionError("Não foi possível sair. Tente novamente.");}
   }
 
