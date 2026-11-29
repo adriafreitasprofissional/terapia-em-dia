@@ -3,6 +3,7 @@ import {
   NextResponse,
 } from "next/server";
 import { getTherapyAdmin } from "../_auth";
+import {readBrand} from "@/lib/therapy-brand-store";
 
 export async function GET(
   request: NextRequest
@@ -22,5 +23,6 @@ export async function GET(
 
   return NextResponse.json({
     admin,
+    brand: await readBrand(admin.id),
   });
 }

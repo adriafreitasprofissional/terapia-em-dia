@@ -1,0 +1,41 @@
+.therapy-personal-brand {
+ min-height:100vh; background:var(--brand-background);color:var(--brand-ink);color-scheme:light;
+}
+.therapy-personal-brand .terapia-admin-theme {--terapia-fundo:var(--brand-background);--terapia-superficie:var(--brand-surface);--terapia-campo:var(--brand-background);--terapia-texto:var(--brand-ink);--terapia-suave:var(--brand-ink);--terapia-dourado:var(--brand-accent);color-scheme:light;}
+.therapy-personal-brand [class*="bg-[#"],
+.therapy-personal-brand [class~="bg-white"],
+.therapy-personal-brand [class~="bg-green-50"] {background-color:var(--brand-surface)!important;}
+.therapy-personal-brand [class*="min-h-screen"],
+.therapy-personal-brand [class*="bg-[#293A27]"],
+.therapy-personal-brand [class*="bg-[#2A3927]"] {background-color:var(--brand-background)!important;}
+.therapy-personal-brand [class*="text-[#"],
+.therapy-personal-brand [class~="text-white"],
+.therapy-personal-brand [class~="text-green-700"] {color:var(--brand-ink)!important;}
+.therapy-personal-brand [class*="border-[#"] {border-color:var(--brand-accent)!important;}
+.therapy-personal-brand input,.therapy-personal-brand select,.therapy-personal-brand textarea {background:var(--brand-background)!important;color:var(--brand-ink)!important;border-color:var(--brand-accent)!important;color-scheme:light;}
+.therapy-personal-brand input::placeholder,.therapy-personal-brand textarea::placeholder {color:var(--brand-ink)!important;opacity:.7;}
+.therapy-personal-brand button[class*="bg-[#"],
+.therapy-personal-brand a[class*="bg-[#"],
+.therapy-personal-brand nav a[class*="shadow"] {background-color:var(--brand-accent)!important;color:var(--brand-button-ink)!important;}
+.therapy-personal-brand button[class*="bg-[#"] *,
+.therapy-personal-brand a[class*="bg-[#"] * {color:inherit!important;}
+.therapy-personal-brand [class*="text-red-"],.therapy-personal-brand [class*="text-rose-"] {color:#8C241D!important;}
+.therapy-personal-brand [class*="bg-red-"],.therapy-personal-brand [class*="bg-rose-"] {background:#FFE8E3!important;}
+.therapy-personal-brand :is(button,a,input,select,textarea):focus-visible {outline:3px solid var(--brand-ink);outline-offset:3px;}
+.therapy-personal-brand :is(button,a):disabled {opacity:.65;}
+.therapy-personal-brand .brand-entrance {min-height:100svh;padding:40px 24px 32px;display:grid;place-items:center;}
+.brand-entrance-content {width:min(100%,440px);text-align:center;}
+.brand-entrance-logo {width:200px;height:150px;object-fit:contain;margin:0 auto 28px;}
+.brand-entrance h1 {font-family:Georgia,serif;font-size:clamp(64px,15vw,90px);line-height:.88;letter-spacing:-5px;margin:24px 0 28px;}
+.brand-entrance .brand-tagline {font-family:Georgia,serif;font-weight:600;font-size:19px;line-height:1.5;margin-bottom:32px;}
+.brand-entrance nav {display:grid;gap:14px;margin:0 0 32px;}
+.brand-entrance nav a {min-height:60px;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--brand-accent);color:var(--brand-button-ink);font-weight:650;text-align:left;border:1px solid var(--brand-detail);}
+.brand-entrance-content>p {line-height:1.8;font-size:14px;}
+.brand-professional-name {margin-top:18px;}
+.brand-install {margin-top:28px;padding:12px;border:1px solid var(--brand-accent);border-radius:20px;}
+.brand-install button {width:100%;padding:14px 18px;background:var(--brand-accent);color:var(--brand-button-ink);border-radius:12px;font-weight:650;min-height:48px;cursor:pointer;}
+.brand-install p {font-size:14px;line-height:1.7;margin-top:12px;}
+.password-field {position:relative;}
+.password-field input {width:100%;padding-right:64px;}
+.password-toggle {position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:44px;min-height:44px;background:transparent;color:inherit;border:0;cursor:pointer;}
+@media(min-width:768px){.brand-entrance h1{font-size:100px}.brand-entrance-logo{width:220px;height:160px}}

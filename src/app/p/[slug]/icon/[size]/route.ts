@@ -1,0 +1,3 @@
+import {publicBrand} from '@/lib/therapy-brand-store';
+import sharp from 'sharp';
+export async function GET(_:Request,{params}:{params:Promise<{slug:string;size:string}>}){const {slug,size}=await params;if(!['192','512'].includes(size))return new Response(null,{status:404});const brand=await publicBrand(slug);if(!brand?.logo)return new Response(null,{status:404});const icon=await sharp(Buffer.from(brand.logo.split(',')[1],'base64')).resize(Number(size),Number(size),{fit:'contain',background:brand.colors.background}).flatten({background:brand.colors.background}).png().toBuffer();return new Response(new Uint8Array(icon),{headers:{'Content-Type':'image/png','Cache-Control':'no-store'}});}

@@ -1,4 +1,5 @@
 "use client";
+import {useTherapyBrand} from "@/components/therapy-identity";
 
 import {
   useEffect,
@@ -127,7 +128,8 @@ function baixarRelatorioPDF(
   nomeCliente: string,
   titulo: string,
   dataSessao: string,
-  relatorio: string
+  relatorio: string,
+  profissional: string = "Ádria Freitas"
 ) {
   const pdf = new jsPDF({
     unit: "mm",
@@ -182,7 +184,7 @@ function baixarRelatorioPDF(
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(10);
     pdf.text(
-      "com Ádria Freitas",
+      "com " + profissional,
       margin + 8,
       y + 15
     );
@@ -294,7 +296,7 @@ function baixarRelatorioPDF(
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(9);
     pdf.text(
-      "Ádria Freitas ⬢ Terapia em Dia",
+      profissional + " · Terapia em Dia",
       margin,
       pageHeight - 12
     );
@@ -439,6 +441,8 @@ function baixarRelatorioPDF(
 
   
 export default function TerapiaPortalPage() {
+  const brand=useTherapyBrand();
+
   const params = useParams();
 
   const token = String(
@@ -819,7 +823,7 @@ async function sair() {
           <div className="md:sticky md:top-6">
             <div className="flex items-center gap-3">
               <img
-                src="/terapia-icon-192-v2.png"
+                src={brand?.logo || "/terapia-icon-192-v2.png"}
                 alt="Terapia em Dia"
                 className="h-12 w-12 rounded-full object-cover shadow"
               />
@@ -830,7 +834,7 @@ async function sair() {
                 </p>
 
                 <p className="mt-1 text-sm font-semibold text-[#F5F0E6]">
-                  com Ádria Freitas
+                  com {brand?.displayName || dados.professional || "Ádria Freitas"}
                 </p>
               </div>
             </div>
@@ -894,7 +898,7 @@ async function sair() {
 
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[#D8DFD1] md:text-base">
               Este é o seu espaço de acompanhamento
-              com Ádria Freitas. Aqui você poderá
+              com {brand?.displayName || dados.professional || "Ádria Freitas"}. Aqui você poderá
               organizar sua jornada, acessar suas
               sessões e acompanhar as próximas etapas.
             </p>
@@ -1221,7 +1225,7 @@ async function sair() {
 
                 <p className="mt-3 text-sm leading-6 text-[#D8DFD1]">
                   {dados.anamnese.preenchida
-                    ? "Sua anamnese foi recebida pela Ádria."
+                    ? "Sua anamnese foi recebida pela profissional."
                     : "Preencha suas informações antes do primeiro encontro."}
                 </p>
 
@@ -1485,7 +1489,8 @@ async function sair() {
                                       dados.cliente.nome,
                                       titulo,
                                       sessao.scheduled_at,
-                                      sessao.client_report || ""
+                                      sessao.client_report || "",
+                                      brand?.displayName || dados.professional
                                     )
                                   }
                                   className="inline-flex rounded-xl border border-[#D7C18C]/40 bg-[#1B271A] px-4 py-3 text-sm font-bold text-[#F5F0E6] shadow transition hover:bg-[#222F20]"
@@ -1533,7 +1538,7 @@ async function sair() {
                 </div>
 
                 <h2 className="mt-4 text-xl font-extrabold">
-                  Recados da Ádria
+                  Recados da profissional
                 </h2>
 
                 <p className="mt-3 text-sm leading-6 text-[#D8DFD1]">

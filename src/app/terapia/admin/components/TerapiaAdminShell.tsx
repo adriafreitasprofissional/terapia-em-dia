@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import TherapyIdentity, {BrandInstall} from "@/components/therapy-identity";
+import type {TherapyBrand} from "@/lib/therapy-brand";
 import {therapyAccessToken,endTherapySession} from "@/lib/therapy-session";
 import {therapyLoginPath} from "@/lib/therapy-navigation";
 import {
@@ -83,6 +85,7 @@ export default function TerapiaAdminShell({
 }: {
   children: React.ReactNode;
 }) {
+  const [brand,setBrand]=useState<TherapyBrand|null>(null);
   const [sessionError,setSessionError]=useState<string|null>(null);
   const pathname =
     usePathname();
@@ -131,7 +134,7 @@ export default function TerapiaAdminShell({
           throw new Error("Não foi possível verificar seu acesso. Atualize a página.");
         }
         const data=await response.json();
-        if(active){setPerfil(data.admin||null);setSessionError(null);setCarregando(false);}
+        if(active){setPerfil(data.admin||null);setBrand(data.brand||null);setSessionError(null);setCarregando(false);}
       }catch{if(active){setSessionError("Não foi possível verificar seu acesso. Atualize a página para tentar novamente.");setCarregando(false);}}
     }
 
@@ -227,24 +230,13 @@ const acessoLiberado =
   );
 }
 
-  const ehLilian =
-    String(
-      perfil?.nome_completo ||
-      perfil?.nome ||
-      ""
-    )
-      .toLowerCase()
-      .includes("lilian");
-
-  const logoProfissional = ehLilian
-    ? "/imagens/lilian-logo.png"
-    : "/terapia-icon-512-v2.png";
+  const logoProfissional = brand?.logo || "/terapia-icon-512-v2.png";
 
   const visualizandoProfissional =
     perfil?.preview_mode === true;
 
   return (
-    <div className="terapia-admin-theme min-h-screen bg-[#222F20] text-[#F5F0E6]">
+    <TherapyIdentity brand={brand}><div className="terapia-admin-theme min-h-screen bg-[#222F20] text-[#F5F0E6]">
       {sessionError&&<p role="alert" className="p-4 text-red-100">{sessionError}</p>}
       <header className="sticky top-0 z-40 flex items-center justify-between border-b border-[#D7C18C]/30 bg-[#1B271A]/95 px-4 py-4 backdrop-blur md:hidden">
         <div>
@@ -253,7 +245,7 @@ const acessoLiberado =
           </p>
 
           <p className="text-sm font-extrabold text-[#F5F0E6]">
-            {nomeProfissional}
+            {brand?.displayName || nomeProfissional}
           </p>
         </div>
 
@@ -289,7 +281,7 @@ const acessoLiberado =
         <div className="flex items-center gap-4">
           <Image
             src={logoProfissional}
-            alt={nomeProfissional}
+            alt={brand?.displayName || nomeProfissional}
             width={72}
             height={72}
             className="h-[72px] w-[72px] shrink-0 object-contain"
@@ -301,11 +293,11 @@ const acessoLiberado =
             </p>
 
             <h1 className="mt-1 text-xl font-extrabold text-[#F5F0E6]">
-              {nomeProfissional}
+              {brand?.displayName || nomeProfissional}
             </h1>
 
             <p className="mt-1 text-xs text-[#C5CEBF]">
-              Administra??o Terap?utica
+              Administração Terapêutica
             </p>
           </div>
         </div>
@@ -405,7 +397,7 @@ const acessoLiberado =
           <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#C9A84C] bg-[#FFF6D8] p-4 text-[#66521F] sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-extrabold">
-                Visualizando como Lilian
+                Visualizando como {brand?.displayName || nomeProfissional}
               </p>
 
               <p className="mt-1 text-xs">
@@ -424,7 +416,8 @@ const acessoLiberado =
         )}
 
         {children}
+        {brand && pathname === "/terapia/admin" && <BrandInstall/>}
       </main>
-    </div>
+    </div></TherapyIdentity>
   );
 }

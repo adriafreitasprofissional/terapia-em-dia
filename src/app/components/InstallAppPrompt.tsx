@@ -19,6 +19,8 @@ declare global {
 const UM_DIA = 24 * 60 * 60 * 1000;
 
 export default function InstallAppPrompt() {
+  const [personalized,setPersonalized]=useState(false);
+  useEffect(()=>{const check=()=>setPersonalized(Boolean(document.documentElement.dataset.therapyBrand));check();window.addEventListener("therapy-brand-change",check);return()=>window.removeEventListener("therapy-brand-change",check)},[]);
   const [mostrar, setMostrar] = useState(false);
   const [ehIOS, setEhIOS] = useState(false);
   const [ehDesktop, setEhDesktop] = useState(false);
@@ -169,7 +171,7 @@ export default function InstallAppPrompt() {
     setMostrar(false);
   }
 
-  if (!mostrar || !marca) {
+  if (personalized || !mostrar || !marca) {
     return null;
   }
 
