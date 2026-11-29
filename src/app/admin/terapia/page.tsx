@@ -13,6 +13,7 @@ type Modulo = {
 };
 
 const modulos: Modulo[] = [
+  {titulo: "Ver como clientes", descricao: "Visualize os aplicativos dos terapeutas cadastrados, em modo somente leitura.", icone: "👁", href: "/admin/terapia/ver-como", destaque: "ATIVO"},
   {
   titulo: "Pacientes",
   descricao:
@@ -213,23 +214,7 @@ export default function TerapiaAdminPage() {
         >
           🌿 Ambiente Terapia
         </div>
-          <Link
-            href="/admin/terapia/ver-lilian"
-            style={{
-              display: "block",
-              marginTop: "10px",
-              padding: "11px 16px",
-              borderRadius: "12px",
-              background: "#cbd69d",
-              color: "#25301c",
-              fontSize: "12px",
-              fontWeight: 800,
-              textAlign: "center",
-              textDecoration: "none",
-            }}
-          >
-            Ver como Lilian →
-          </Link>
+
       </div>
 
       {/* RESUMO */}

@@ -38,4 +38,21 @@
 .password-field {position:relative;}
 .password-field input {width:100%;padding-right:64px;}
 .password-toggle {position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:44px;min-height:44px;background:transparent;color:inherit;border:0;cursor:pointer;}
+.professional-preview-page {max-width:1000px;margin:0 auto;color:#F5F0E6;}
+.professional-preview-page>a {display:inline-block;color:#CBD69D;padding:12px 0;font-weight:650;}
+.professional-preview-label {margin-top:24px;font-size:12px;letter-spacing:2px;color:#CBD69D;}
+.professional-preview-page h1 {font-size:32px;margin:12px 0;}
+.professional-preview-page>p {line-height:1.8;margin-bottom:18px;}
+.professional-preview-page form {margin:24px 0;}
+.professional-preview-page label {display:block;margin-bottom:8px;}
+.professional-preview-search {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.professional-preview-search input {flex:1;min-width:0;background:#222B1B;border:1px solid #84945C;border-radius:12px;color:#F5F0E6;padding:14px;}
+.professional-preview-page button,.professional-preview-page li>a {background:#CBD69D;color:#25301C;padding:12px 18px;border-radius:12px;min-height:48px;font-weight:700;cursor:pointer;}
+.professional-preview-page button:disabled {opacity:.6;cursor:default;}
+.professional-preview-page details {border:1px solid #697A44;background:#1D2517;border-radius:18px;padding:18px;}
+.professional-preview-page summary {cursor:pointer;font-size:18px;font-weight:650;padding:8px;}
+.professional-preview-page ul {list-style:none;padding:0;}
+.professional-preview-page li {display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px 8px;border-top:1px solid #697A44;}
+.professional-preview-page h2 {font-size:20px;margin-bottom:8px;overflow-wrap:anywhere;}
+.professional-preview-page :is(a,button,input,summary):focus-visible {outline:3px solid #CBD69D;outline-offset:4px;}
 @media(min-width:768px){.brand-entrance h1{font-size:100px}.brand-entrance-logo{width:220px;height:160px}}

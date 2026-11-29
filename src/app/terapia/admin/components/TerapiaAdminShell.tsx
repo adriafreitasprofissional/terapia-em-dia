@@ -148,7 +148,7 @@ export default function TerapiaAdminShell({
     );
 
     window.location.replace(
-      "/admin/terapia"
+      "/admin/terapia/ver-como"
     );
   }
 
