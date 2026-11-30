@@ -28,7 +28,7 @@ const negocios: Negocio[] = [
     descricao:
       "Assinantes, direcionamentos, atendimentos, mentorias, conteúdos e gestão do Clube.",
     icone: "🔮",
-   href: "/admin/clube",
+   href: "https://www.magiaoriente.com.br/admin/clube",
     status: "ATIVO",
   },
   {

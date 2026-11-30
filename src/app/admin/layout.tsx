@@ -15,7 +15,7 @@ const menuGroups = [
         label: "Assinantes",
       },
       {
-        href: "/admin/financeiro",
+        href: "https://www.magiaoriente.com.br/admin/financeiro",
         icon: "💳",
         label: "Financeiro",
       },
@@ -60,7 +60,7 @@ const menuGroups = [
         label: "Indicações",
       },
       {
-        href: "/admin/sorteios",
+        href: "https://www.magiaoriente.com.br/admin/sorteios",
         icon: "🍀",
         label: "Sorteios",
       },
