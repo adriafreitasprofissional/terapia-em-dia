@@ -1,6 +1,7 @@
 "use client";
 import {createContext,useContext,useEffect,useState,type CSSProperties,type ReactNode} from 'react';
 import {brandVariables,type TherapyBrand} from '@/lib/therapy-brand';
+import './lilian-delicate.css';
 
 const BrandContext=createContext<TherapyBrand|null>(null);
 export const useTherapyBrand=()=>useContext(BrandContext);
@@ -31,7 +32,7 @@ export default function TherapyIdentity({brand,children}:{brand:TherapyBrand|nul
   return()=>{created.forEach(n=>n.remove());changed.forEach(({node,value,attr})=>value===null?node.removeAttribute(attr):node.setAttribute(attr,value));document.title=previousTitle;delete document.documentElement.dataset.therapyBrand;window.dispatchEvent(new Event('therapy-brand-change'));};
  },[brand]);
  if(!brand)return <>{children}</>;
- return <BrandContext.Provider value={brand}><div className="therapy-personal-brand" style={brandVariables(brand) as CSSProperties}>{children}</div></BrandContext.Provider>;
+ return <BrandContext.Provider value={brand}><div className="therapy-personal-brand" data-brand={brand.slug} style={brandVariables(brand) as CSSProperties}>{children}</div></BrandContext.Provider>;
 }
 
 type InstallEvent=Event&{prompt:()=>Promise<void>;userChoice:Promise<{outcome:string}>};

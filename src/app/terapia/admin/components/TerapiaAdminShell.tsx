@@ -14,6 +14,7 @@ import {
   useState,
 } from "react";
 import Image from "next/image";
+import {LayoutDashboard,Users,ClipboardList,CalendarCheck,CalendarDays,Heart,Wallet,GraduationCap,ShoppingBag,Sparkles,LogOut} from "lucide-react";
 import "../admin-theme.css";
 
 type PerfilTerapia = {
@@ -79,6 +80,8 @@ const futuros = [
   "Loja",
   "Benefícios",
 ];
+const delicateIcons=[LayoutDashboard,Users,ClipboardList,CalendarCheck,CalendarDays,Heart,Wallet];
+const futureIcons=[GraduationCap,ShoppingBag,Sparkles];
 
 export default function TerapiaAdminShell({
   children,
@@ -231,6 +234,7 @@ const acessoLiberado =
 }
 
   const logoProfissional = brand?.logo || "/terapia-icon-512-v2.png";
+  const delicate=brand?.slug==='lilian-terapeuta-integrativa';
 
   const visualizandoProfissional =
     perfil?.preview_mode === true;
@@ -272,13 +276,13 @@ const acessoLiberado =
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[286px] flex-col border-r border-[#D7C18C]/30 bg-[#1B271A] p-5 transition-transform md:translate-x-0 ${
+        className={`therapy-sidebar fixed inset-y-0 left-0 z-50 flex w-[286px] flex-col border-r border-[#D7C18C]/30 bg-[#1B271A] p-5 transition-transform md:translate-x-0 ${
           menuAberto
             ? "translate-x-0"
             : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center gap-4">
+        <div className="therapy-sidebar-identity flex items-center gap-4">
           <Image
             src={logoProfissional}
             alt={brand?.displayName || nomeProfissional}
@@ -308,7 +312,8 @@ const acessoLiberado =
               href,
               label,
               icon,
-            ]) => {
+            ], index) => {
+              const DelicateIcon=delicateIcons[index];
               const active =
                 href ===
                 "/terapia/admin"
@@ -322,6 +327,7 @@ const acessoLiberado =
                 <Link
                   key={href}
                   href={href}
+                  aria-current={active?'page':undefined}
                   onClick={() =>
                     setMenuAberto(
                       false
@@ -334,7 +340,7 @@ const acessoLiberado =
                   }`}
                 >
                   <span className="w-5 text-center">
-                    {icon}
+                    {delicate?<DelicateIcon size={18} strokeWidth={1.5} aria-hidden="true"/>:icon}
                   </span>
 
                   <span>
@@ -348,14 +354,14 @@ const acessoLiberado =
           <div className="my-3 border-t border-[#D7C18C]/25" />
 
           {futuros.map(
-            (label) => (
+            (label,index) => (
               <div
                 key={label}
                 className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-[#9BAF96]"
                 title="Em breve"
               >
                 <span className="w-5 text-center">
-                  ·
+                  {delicate?(() => {const Icon=futureIcons[index];return <Icon size={18} strokeWidth={1.5} aria-hidden="true"/>})(): '·'}
                 </span>
 
                 <span>
@@ -387,14 +393,16 @@ const acessoLiberado =
             onClick={sair}
             className="rounded-xl border border-[#D7C18C]/40 px-4 py-3 text-sm font-bold text-[#D4DCCE] transition hover:bg-[#31402D]"
           >
+            {delicate&&<LogOut size={16} strokeWidth={1.5} aria-hidden="true"/>}
             Sair
           </button>
         </div>
+        {delicate&&<p className="therapy-sidebar-motto">Um espaço para cuidar.</p>}
       </aside>
 
-      <main className="min-h-screen px-4 py-7 md:ml-[286px] md:px-8 md:py-9 xl:px-10">
+      <main className="therapy-workspace min-h-screen px-4 py-7 md:ml-[286px] md:px-8 md:py-9 xl:px-10">
         {visualizandoProfissional && (
-          <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#C9A84C] bg-[#FFF6D8] p-4 text-[#66521F] sm:flex-row sm:items-center sm:justify-between">
+          <div className="therapy-preview-notice mb-6 flex flex-col gap-3 rounded-2xl border border-[#C9A84C] bg-[#FFF6D8] p-4 text-[#66521F] sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-extrabold">
                 Visualizando como {brand?.displayName || nomeProfissional}

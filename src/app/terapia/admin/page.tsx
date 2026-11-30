@@ -6,8 +6,11 @@ import {
 } from "react";
 import Link from "next/link";
 import { adminFetch } from "./components/adminFetch";
+import {useTherapyBrand} from '@/components/therapy-identity';
+import LilianOverview from './components/LilianOverview';
 
 export default function TerapiaAdminPage() {
+  const brand=useTherapyBrand();
   const [
     dados,
     setDados,
@@ -69,6 +72,8 @@ export default function TerapiaAdminPage() {
       </div>
     );
   }
+
+  if(brand?.slug==='lilian-terapeuta-integrativa')return <LilianOverview data={dados}/>;
 
   const cards = [
     [

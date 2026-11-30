@@ -1,0 +1,67 @@
+/* Lilian only: the other professional identities keep their own themes. */
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] {
+ --brand-background:#fcf9f5!important;--brand-surface:#fff4e8!important;--brand-ink:#705345!important;--brand-accent:#c4511a!important;--brand-button-ink:#fffaf5!important;--brand-detail:#ecd9c8!important;
+ font-family:var(--font-geist-sans),Arial,sans-serif;font-weight:400;line-height:1.6;
+}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .terapia-admin-theme {--terapia-suave:#8b7162;--terapia-texto:#705345;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] :is(h1,h2,h3) {font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.3;color:#705345!important;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] [class*="font-extrabold"],.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] [class*="font-black"] {font-weight:500;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] [class*="border-[#"] {border-color:#ecd9c8!important;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] :is(input,select,textarea){border-color:#d9bfab!important;background:#fffcf8!important;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar {background:#fff5ea!important;border-color:#ecd9c8!important;width:248px;padding:28px 20px 18px;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar-identity {flex-direction:column;align-items:stretch;gap:20px;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar-identity>img {align-self:center;width:88px;height:88px;mix-blend-mode:multiply;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar-identity>div {border-top:1px solid #ecd9c8;padding:22px 8px 0;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar-identity h1 {font-size:21px;max-width:185px;line-height:1.4;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar-identity p:first-child {font-size:9px;letter-spacing:.2em;color:#b74617!important;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar-identity p:last-child {font-size:11px;color:#8b7162!important;font-weight:400;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar nav {margin-top:26px;gap:6px;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar nav a {position:relative;background:transparent!important;color:#856b5d!important;box-shadow:none;border-radius:7px;font-size:12px;font-weight:400;min-height:45px;padding:12px;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar nav a[aria-current="page"] {background:#ffe7d3!important;color:#b74617!important;font-weight:600;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar nav a[aria-current="page"]::after{content:'';width:5px;height:5px;border-radius:50%;background:#c4511a;position:absolute;right:14px;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar nav a:hover{background:#ffecdc!important;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar nav>div[title] {font-size:12px;font-weight:400;color:#8b7162!important;min-height:42px;padding:10px 12px;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-sidebar>div:last-of-type>button{display:flex;gap:10px;align-items:center;border:0;border-radius:7px;background:transparent!important;color:#856b5d!important;font-size:12px;font-weight:400;text-align:left;}
+.therapy-sidebar-motto{font-family:Georgia,serif;font-style:italic;font-size:12px;text-align:center;color:#967e6d;margin-top:14px;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-workspace{position:relative;isolation:isolate;background:#fcf9f5!important;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-workspace::before {content:'';position:absolute;z-index:-1;inset:190px 0 30px;pointer-events:none;background:url('/imagens/lilian-orquidea.svg') no-repeat right bottom/450px auto;opacity:.24;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-preview-notice {background:#fff2e5!important;color:#856b5d!important;border-radius:6px;box-shadow:none;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-preview-notice p {color:#856b5d!important;font-weight:400;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-preview-notice button {background:transparent!important;color:#ac542c!important;border:1px solid #ecd9c8;font-size:11px;font-weight:500;border-radius:5px;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .brand-install{max-width:380px;margin:38px auto 0;border:0;padding:0;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .brand-install button{border:1px solid #ecd9c8;background:transparent!important;color:#856b5d!important;font-size:12px;font-weight:400;border-radius:6px;}
+.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .brand-entrance-logo{mix-blend-mode:multiply;}
+.lilian-overview{max-width:1160px;margin:auto;position:relative;}
+.lilian-heading{padding:18px 0 32px;}
+.lilian-eyebrow{font-size:10px;letter-spacing:.23em;color:#b74617;margin:0 0 10px;font-weight:600;}
+.lilian-heading h1{font-size:clamp(32px,4vw,42px);color:#c4511a!important;margin:0 0 12px;}
+.lilian-heading>p:not(.lilian-eyebrow){font-size:12px;color:#8b7162;}
+.lilian-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+.lilian-actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;border:1px solid #e5cfbb;border-radius:6px;padding:10px 16px;color:#705345;font-size:11px;box-shadow:0 2px 4px #7053450a;text-decoration:none;}
+.lilian-actions .lilian-primary{background:#c4511a;color:#fffaf5;border-color:#c4511a;font-weight:500;}
+.lilian-actions a:hover{background:#ffecdc;}.lilian-actions .lilian-primary:hover{background:#ab4313;}
+.lilian-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.lilian-stats article{padding:22px 20px 18px;background:#fffefd;border:1px solid #ead6c4;border-radius:8px;box-shadow:0 3px 12px #70534504;}
+.lilian-stat-label{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.lilian-stat-label h2{font-family:inherit!important;font-size:9px;font-weight:500!important;letter-spacing:.08em;line-height:1.6;text-transform:uppercase;}
+.lilian-stat-label>span{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;border-radius:50%;background:#fff2e7;color:#c4511a;}
+.lilian-stats .lilian-stat-value{font-family:Georgia,serif;font-size:40px;line-height:1.2;color:#c4511a;margin:18px 0 9px;}
+.lilian-stats article>p:last-child{font-size:11px;line-height:1.6;color:#8b7162;}
+.lilian-panels{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;margin-top:42px;}
+.lilian-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #ead6c4;padding-bottom:17px;}
+.lilian-panel-heading h2{display:flex;align-items:center;gap:10px;font-size:22px;}
+.lilian-panel-heading h2 svg{color:#c4511a;flex-shrink:0;}
+.lilian-panel-heading>a{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:10px;color:#b74617;text-decoration:none;}
+.lilian-empty{text-align:center;padding:46px 10px;color:#8b7162;font-size:12px;}
+.lilian-empty>svg{margin:0 auto 14px;color:#af9480;}
+.lilian-empty span{display:block;font-size:11px;margin-top:7px;color:#8b7162;}
+.lilian-anamnese-summary{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:24px 0;font-size:12px;}
+.lilian-anamnese-summary span:not(.lilian-status){font-size:10px;color:#8b7162;}
+.lilian-status{padding:5px 9px;border-radius:5px;background:#ffe8d5;color:#b74617;font-size:10px;}
+.lilian-no-anamnese{display:flex;align-items:center;gap:9px;font-size:11px;color:#8b7162;}
+.lilian-panels details{font-size:12px;margin:14px 0;}.lilian-panels summary{cursor:pointer;color:#8b7162;padding:10px 0;}.lilian-panels li{padding:12px 0;border-bottom:1px solid #ead6c4;}.lilian-panels li strong{font-weight:500;}.lilian-panels li p{font-size:11px;color:#8b7162;}
+.lilian-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ecd9c8;margin-top:40px;padding-top:20px;font-size:10px;color:#967e6d;}.lilian-footer span{font-family:Georgia,serif;font-style:italic;}
+@media(min-width:768px){.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-workspace{margin-left:248px;padding:30px 42px 48px;}}
+@media(max-width:1100px){.lilian-stats{gap:10px;}.lilian-stats article{padding:18px 13px;}.lilian-panels{grid-template-columns:1fr;}}
+@media(max-width:767px){.lilian-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.lilian-heading{padding-top:6px;}.lilian-panels{gap:28px;margin-top:30px;}.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] .therapy-workspace::before{background-size:300px auto;opacity:.14;}.lilian-panel-heading h2{font-size:21px;}.lilian-stat-label h2{font-size:8px;}.lilian-footer{margin-top:25px;}}
+@media(prefers-reduced-motion:reduce){.therapy-personal-brand[data-brand="lilian-terapeuta-integrativa"] *{transition:none!important;}}
