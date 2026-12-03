@@ -4,6 +4,7 @@ import Link from "next/link";
 import { adminFetch } from "../components/adminFetch";
 import type { EvolutionSession } from "@/lib/therapy-evolution";
 import EvolutionHistory from "../components/EvolutionHistory";
+import { printEvolutionReport } from "@/lib/therapy-evolution-print";
 
 type Patient = { id: string; nome: string };
 type History = { items: EvolutionSession[]; total: number; nextOffset: number | null; client: { id: string; name: string } };
@@ -21,6 +22,8 @@ function PatientHistory({ id }: { id: string }) {
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
+  const [printing, setPrinting] = useState(false);
+  const [printError, setPrintError] = useState("");
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
@@ -43,6 +46,17 @@ function PatientHistory({ id }: { id: string }) {
     {history && <>
       <h2 className="text-xl font-bold">{history.client.name}</h2>
       <p className="text-sm text-[#D4DCCE]">{history.items.length} de {history.total} sessões carregadas. Abra o ano e o mês para consultar. As contagens dos períodos correspondem aos registros carregados.</p>
+      <div className="flex flex-wrap gap-3">
+        <button type="button" disabled={busy || printing} className={button + " disabled:opacity-50"} onClick={() => { setBusy(true); setOffset(0); setAttempt(n => n + 1); setPrintError(""); }}>Atualizar registros</button>
+        <button type="button" disabled={busy || printing || !!error || !history.items.length} className={button + " disabled:opacity-50"} onClick={async () => {
+          setPrinting(true); setPrintError("");
+          try { await printEvolutionReport(history.client.name, history.items, history.total); }
+          catch (e) { setPrintError(e instanceof Error ? e.message : "Não foi possível preparar a impressão."); }
+          finally { setPrinting(false); }
+        }}>{printing ? "Preparando impressão..." : "Imprimir / Salvar em PDF"}</button>
+      </div>
+      <p className="text-sm text-[#D4DCCE]">O relatório inclui somente as sessões carregadas. Na janela de impressão, escolha Salvar em PDF para guardar o arquivo.</p>
+      {printError && <p role="alert" className={box}>{printError}</p>}
       {!history.items.length && <p className={box}>Nenhuma sessão registrada para esta paciente.</p>}
       <EvolutionHistory items={history.items} />
       {history.nextOffset !== null && <button type="button" disabled={busy || !!error} className={button + " disabled:opacity-50"} onClick={() => setOffset(history.nextOffset!)}>Carregar mais sessões</button>}
