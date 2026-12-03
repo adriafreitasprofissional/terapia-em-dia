@@ -220,7 +220,15 @@ published_to_client: publishedToClient,
       setItem(data.atendimento);
 
       if (finalizar) {
-        router.push("/admin/agenda");
+        const origem = new URLSearchParams(window.location.search);
+        if (origem.get("origem") === "historico") {
+          const retorno = new URLSearchParams({ sessao: item.id });
+          const busca = origem.get("busca");
+          if (busca) retorno.set("busca", busca);
+          router.push("/admin/terapia/atendimentos?" + retorno.toString());
+        } else {
+          router.push("/admin/agenda");
+        }
       }
     } catch (error) {
       setErro(
