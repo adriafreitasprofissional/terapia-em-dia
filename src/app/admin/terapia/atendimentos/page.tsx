@@ -81,6 +81,13 @@ export default function AtendimentosPage() {
   const [busca, setBusca] =
     useState("");
 
+  const [sessaoRetorno, setSessaoRetorno] = useState("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setBusca(params.get("busca") || "");
+    setSessaoRetorno(params.get("sessao") || "");
+  }, []);
+
   useEffect(() => {
     async function carregar() {
       setCarregando(true);
@@ -374,6 +381,7 @@ export default function AtendimentosPage() {
                   key={item.id}
                   item={item}
                   pendente
+                  busca={busca}
                 />
               )
             )}
@@ -411,18 +419,53 @@ export default function AtendimentosPage() {
             encontrada.
           </div>
         ) : (
-          <div className="grid gap-4">
-            {finalizados.map(
-              (item) => (
-                <CardSessao
-                  key={item.id}
-                  item={item}
-                />
-              )
-            )}
-          </div>
+          <HistoricoAgrupado itens={finalizados} sessaoRetorno={sessaoRetorno} busca={busca} />
         )}
       </section>
+    </div>
+  );
+}
+
+function HistoricoAgrupado({ itens, sessaoRetorno, busca }: {
+  itens: Atendimento[];
+  sessaoRetorno: string;
+  busca: string;
+}) {
+  const anos = new Map<number, Map<number, Atendimento[]>>();
+  for (const item of itens) {
+    const data = new Date(item.scheduled_at);
+    const ano = data.getFullYear();
+    const mes = data.getMonth();
+    if (!anos.has(ano)) anos.set(ano, new Map());
+    const meses = anos.get(ano)!;
+    if (!meses.has(mes)) meses.set(mes, []);
+    meses.get(mes)!.push(item);
+  }
+  return (
+    <div className="grid gap-4">
+      {Array.from(anos.entries()).sort(([a], [b]) => b - a).map(([ano, meses]) => (
+        <details key={ano} open={Array.from(meses.values()).some(grupo => grupo.some(item => item.id === sessaoRetorno))} className="rounded-2xl border border-[#b7c28b]/15 p-4">
+          <summary className="cursor-pointer text-sm font-bold text-[#cbd69d]">
+            {ano} · {Array.from(meses.values()).reduce((total, grupo) => total + grupo.length, 0)} sessões
+          </summary>
+          <div className="mt-4 grid gap-3">
+            {Array.from(meses.entries()).sort(([a], [b]) => b - a).map(([mes, grupo]) => (
+              <details key={mes} open={grupo.some(item => item.id === sessaoRetorno)} className="rounded-xl border border-[#b7c28b]/15 p-3">
+                <summary className="cursor-pointer capitalize text-sm font-semibold text-[#cbd69d]">
+                  {new Date(ano, mes, 1).toLocaleDateString("pt-BR", { month: "long" })} · {grupo.length} sessões
+                </summary>
+                <div className="mt-3 grid gap-4">
+                  {grupo.map(item => (
+                    <div key={item.id} className={item.id === sessaoRetorno ? "rounded-2xl ring-2 ring-[#b7c28b]" : undefined}>
+                      <CardSessao item={item} busca={busca} />
+                    </div>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </details>
+      ))}
     </div>
   );
 }
@@ -430,9 +473,11 @@ export default function AtendimentosPage() {
 function CardSessao({
   item,
   pendente = false,
+  busca = "",
 }: {
   item: Atendimento;
   pendente?: boolean;
+  busca?: string;
 }) {
   const temRelatorio =
     Boolean(
@@ -522,7 +567,7 @@ function CardSessao({
         </div>
 
         <Link
-          href={`/admin/agenda/${item.id}/atendimento`}
+          href={`/admin/agenda/${item.id}/atendimento?${new URLSearchParams({ origem: "historico", busca }).toString()}`}
           className={
             pendente
               ? "shrink-0 rounded-xl bg-[#b8c68a] px-5 py-3 text-center text-sm font-bold text-[#263019] transition hover:brightness-110"
