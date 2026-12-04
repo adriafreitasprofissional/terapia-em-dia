@@ -39,7 +39,7 @@ export async function getTherapyAdmin(
     .ilike("email", user.email)
     .maybeSingle();
 
-  if (clienteError || !cliente) {
+  if (clienteError || !cliente || String(cliente.email || "").trim().toLowerCase() !== user.email.trim().toLowerCase()) {
     return null;
   }
 

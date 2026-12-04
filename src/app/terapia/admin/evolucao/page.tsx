@@ -4,6 +4,7 @@ import Link from "next/link";
 import { adminFetch } from "../components/adminFetch";
 import type { EvolutionSession } from "@/lib/therapy-evolution";
 import EvolutionHistory from "../components/EvolutionHistory";
+import DiaryHistory from "../components/DiaryHistory";
 import { printEvolutionReport } from "@/lib/therapy-evolution-print";
 
 type Patient = { id: string; nome: string };
@@ -95,6 +96,6 @@ export default function EvolutionPage() {
       </select>
       {!patients.length && <p className="mt-3">Nenhuma paciente com acesso ativo encontrada.</p>}
     </div>}
-    {selected && !error && <PatientHistory key={selected} id={selected} />}
+    {selected && !error && <><PatientHistory key={selected} id={selected} /><DiaryHistory key={selected + "-diary"} clientId={selected} /></>}
   </div>;
 }
